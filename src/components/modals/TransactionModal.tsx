@@ -39,6 +39,7 @@ export const TransactionModal: React.FC = () => {
     updateTransaction,
     addCategory,
     isBalanceHidden,
+    setActiveTab,
   } = useFinance();
 
   const [type, setType] = useState<'income' | 'expense'>('expense');
@@ -348,20 +349,38 @@ export const TransactionModal: React.FC = () => {
             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
               Hamyon *
             </label>
-            <select
-              value={walletId}
-              onChange={(e) => {
-                setWalletId(e.target.value);
-                setError(null);
-              }}
-              className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
-            >
-              {wallets.map((w) => (
-                <option key={w.id} value={w.id}>
-                  {w.name} — {formatCurrency(w.balance, w.currency, isBalanceHidden)}
-                </option>
-              ))}
-            </select>
+            {wallets.length === 0 ? (
+              <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between gap-3">
+                <span className="text-xs font-medium text-amber-700 dark:text-amber-300">
+                  Avval kamida bitta hamyon yarating.
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    closeTxModal();
+                    setActiveTab('wallets');
+                  }}
+                  className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shrink-0 transition-colors"
+                >
+                  Hamyon yaratish
+                </button>
+              </div>
+            ) : (
+              <select
+                value={walletId}
+                onChange={(e) => {
+                  setWalletId(e.target.value);
+                  setError(null);
+                }}
+                className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              >
+                {wallets.map((w) => (
+                  <option key={w.id} value={w.id}>
+                    {w.name} — {formatCurrency(w.balance, w.currency, isBalanceHidden)}
+                  </option>
+                ))}
+              </select>
+            )}
           </div>
 
           {/* Kategoriyalar tanlash Grid */}

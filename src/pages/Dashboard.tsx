@@ -253,7 +253,7 @@ export const Dashboard: React.FC = () => {
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5 font-medium">
             <ArrowUpRight className="w-3.5 h-3.5 text-teal-500" />
-            <span>Noyabr oyi tushumlari</span>
+            <span>Joriy oy tushumlari</span>
           </p>
         </div>
 
@@ -272,7 +272,7 @@ export const Dashboard: React.FC = () => {
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5 font-medium">
             <ArrowDownLeft className="w-3.5 h-3.5 text-rose-500" />
-            <span>Noyabr oyi chiqimlari</span>
+            <span>Joriy oy chiqimlari</span>
           </p>
         </div>
 
@@ -479,7 +479,7 @@ export const Dashboard: React.FC = () => {
                   Top Xarajatlar
                 </h4>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Noyabr oyida eng ko'p sarflanganlar
+                  Joriy oyda eng ko'p sarflanganlar
                 </p>
               </div>
               <PieChart className="w-5 h-5 text-emerald-500" />
@@ -687,7 +687,21 @@ export const Dashboard: React.FC = () => {
           </div>
 
           <div className="divide-y divide-slate-100 dark:divide-slate-800/60">
-            {transactions.slice(0, 6).map((tx: Transaction) => {
+            {transactions.length === 0 ? (
+              <div className="py-10 text-center space-y-3">
+                <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+                  Hali birorta operatsiya kiritilmagan
+                </p>
+                <button
+                  onClick={() => openTxModal('income')}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm transition-all"
+                >
+                  <Plus className="w-4 h-4" />
+                  <span>Birinchi operatsiyani qo'shish</span>
+                </button>
+              </div>
+            ) : (
+              transactions.slice(0, 6).map((tx: Transaction) => {
               const isIncome = tx.type === 'income';
               const isTransfer = tx.type === 'transfer';
               const wallet = wallets.find((w) => w.id === tx.walletId);
@@ -747,7 +761,7 @@ export const Dashboard: React.FC = () => {
                   </div>
                 </div>
               );
-            })}
+            }))}
           </div>
         </div>
 
@@ -773,7 +787,14 @@ export const Dashboard: React.FC = () => {
             </div>
 
             <div className="space-y-3">
-              {wallets.map((wallet) => (
+              {wallets.length === 0 ? (
+                <div className="py-8 text-center">
+                  <p className="text-xs text-slate-400">
+                    Hali hamyonlar yaratilmagan. Boshlash uchun hamyon qo'shing.
+                  </p>
+                </div>
+              ) : (
+                wallets.map((wallet) => (
                 <div
                   key={wallet.id}
                   onClick={() => setActiveTab('wallets')}
@@ -802,7 +823,7 @@ export const Dashboard: React.FC = () => {
                     </div>
                   </div>
                 </div>
-              ))}
+              )))}
             </div>
           </div>
 

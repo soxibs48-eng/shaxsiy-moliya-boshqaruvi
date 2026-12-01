@@ -201,8 +201,9 @@ export interface FinanceContextType {
   setGoals: React.Dispatch<React.SetStateAction<Goal[]>>;
   setDebts: React.Dispatch<React.SetStateAction<Debt[]>>;
 
-  // Demo ma'lumotlar va Telegram sinxronizatsiya
+  // Demo ma'lumotlar, tozalash va Telegram sinxronizatsiya
   loadDemoData: () => void;
+  resetAllData: () => void;
   syncTelegramBotTransactions: () => Promise<{ success: boolean; count: number; message: string }>;
 
   // Toast / Xabarlar

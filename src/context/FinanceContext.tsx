@@ -59,207 +59,39 @@ export const INITIAL_CATEGORIES: Category[] = [
   { id: 'cat-inc-6', name: 'Boshqa daromad', type: 'income', icon: 'plus-circle', color: '#64748b' },
 ];
 
-// Standart boshlang'ich hamyonlar
-const INITIAL_WALLETS: Wallet[] = [
-  {
-    id: 'wallet-1',
-    name: 'Naqd hamyon',
-    type: 'cash',
-    currency: 'UZS',
-    balance: 2500000,
-    color: '#10b981', // Zumrad yashil
-    icon: 'banknote',
-  },
-  {
-    id: 'wallet-2',
-    name: 'Uzcard Asosiy',
-    type: 'card',
-    currency: 'UZS',
-    balance: 8400000,
-    color: '#3b82f6', // Moviy
-    icon: 'credit-card',
-  },
-  {
-    id: 'wallet-3',
-    name: 'Dollar jamg\'arma',
-    type: 'savings',
-    currency: 'USD',
-    balance: 1200,
-    color: '#8b5cf6', // Binafsha
-    icon: 'piggy-bank',
-  },
-];
+// Standart boshlang'ich hamyonlar (Yangi boshlash uchun bo'sh)
+const INITIAL_WALLETS: Wallet[] = [];
 
-// Standart namunaviy operatsiyalar (Joriy oy sanalari bilan 8 ta realistik tranzaksiya)
-const INITIAL_TRANSACTIONS: Transaction[] = [
-  {
-    id: 'tx-1',
-    walletId: 'wallet-2',
-    type: 'income',
-    amount: 12000000,
-    currency: 'UZS',
-    category: 'Asosiy maosh',
-    date: '2026-11-01',
-    note: 'Noyabr oyi uchun oylik ish haqi',
-  },
-  {
-    id: 'tx-2',
-    walletId: 'wallet-3',
-    type: 'income',
-    amount: 250,
-    currency: 'USD',
-    category: 'Frilans',
-    date: '2026-11-02',
-    note: 'Web-dizayn loyihasi uchun to\'lov',
-  },
-  {
-    id: 'tx-3',
-    walletId: 'wallet-2',
-    type: 'expense',
-    amount: 850000,
-    currency: 'UZS',
-    category: 'Oziq-ovqat',
-    date: '2026-11-02',
-    note: 'Korzinka supermarketidan oylik oziq-ovqat xaridi',
-  },
-  {
-    id: 'tx-4',
-    walletId: 'wallet-1',
-    type: 'expense',
-    amount: 180000,
-    currency: 'UZS',
-    category: 'Kafe va restoran',
-    date: '2026-11-03',
-    note: 'Do\'stlar bilan tushlik',
-  },
-  {
-    id: 'tx-5',
-    walletId: 'wallet-1',
-    type: 'expense',
-    amount: 350000,
-    currency: 'UZS',
-    category: 'Transport',
-    date: '2026-11-03',
-    note: 'Avtomobilga yoqilg\'i quyish',
-  },
-  {
-    id: 'tx-6',
-    walletId: 'wallet-2',
-    type: 'expense',
-    amount: 420000,
-    currency: 'UZS',
-    category: 'Kommunal to\'lovlar',
-    date: '2026-11-04',
-    note: 'Elektr energiyasi va gaz to\'lovlari',
-  },
-  {
-    id: 'tx-7',
-    walletId: 'wallet-2',
-    type: 'expense',
-    amount: 220000,
-    currency: 'UZS',
-    category: 'Aloqa va internet',
-    date: '2026-11-04',
-    note: 'Uy interneti va mobil tarif to\'lovi',
-  },
-  {
-    id: 'tx-8',
-    walletId: 'wallet-2',
-    toWalletId: 'wallet-1',
-    type: 'transfer',
-    amount: 500000,
-    currency: 'UZS',
-    category: 'O\'tkazma',
-    date: '2026-11-04',
-    note: 'Uzcard Asosiy ➔ Naqd hamyon (Bankomatdan yechildi)',
-  },
-];
+// Standart boshlang'ich operatsiyalar (Yangi boshlash uchun bo'sh)
+const INITIAL_TRANSACTIONS: Transaction[] = [];
 
-// Standart namunaviy byudjetlar
-const INITIAL_BUDGETS: Budget[] = [
-  {
-    id: 'b-1',
-    category: 'Oziq-ovqat',
-    limitAmount: 2500000,
-    currency: 'UZS',
-  },
-  {
-    id: 'b-2',
-    category: 'Kafe va restoran',
-    limitAmount: 800000,
-    currency: 'UZS',
-  },
-  {
-    id: 'b-3',
-    category: 'Transport',
-    limitAmount: 600000,
-    currency: 'UZS',
-  },
-];
+// Standart boshlang'ich byudjetlar (Yangi boshlash uchun bo'sh)
+const INITIAL_BUDGETS: Budget[] = [];
 
-// Standart namunaviy maqsadlar (Kopilka)
-const INITIAL_GOALS: Goal[] = [
-  {
-    id: 'g-1',
-    title: 'Yangi MacBook Pro',
-    targetAmount: 2000,
-    currentAmount: 850,
-    currency: 'USD',
-    deadline: '2027-01-15',
-    color: '#3b82f6',
-    icon: 'laptop',
-  },
-  {
-    id: 'g-2',
-    title: 'Oila bilan sayohat',
-    targetAmount: 25000000,
-    currentAmount: 10000000,
-    currency: 'UZS',
-    deadline: '2027-06-01',
-    color: '#10b981',
-    icon: 'plane',
-  },
-  {
-    id: 'g-3',
-    title: 'Qora kun uchun zaxira (Safety Cushion)',
-    targetAmount: 5000,
-    currentAmount: 2100,
-    currency: 'USD',
-    deadline: '2027-12-31',
-    color: '#8b5cf6',
-    icon: 'shield-check',
-  },
-];
+// Standart boshlang'ich maqsadlar (Yangi boshlash uchun bo'sh)
+const INITIAL_GOALS: Goal[] = [];
 
-// Standart namunaviy qarzlar
-const INITIAL_DEBTS: Debt[] = [
-  {
-    id: 'debt-1',
-    type: 'lent',
-    personName: 'Anvar aka (O‘rtoq)',
-    phone: '+998 90 123 45 67',
-    amount: 2000000,
-    paidAmount: 500000,
-    currency: 'UZS',
-    walletId: 'wallet-1',
-    dueDate: '2026-11-12',
-    isClosed: false,
-    note: 'Tadbirkorlik uchun vaqtincha yordam',
-  },
-  {
-    id: 'debt-2',
-    type: 'borrowed',
-    personName: 'Alisher (Akam)',
-    phone: '+998 97 765 43 21',
-    amount: 300,
-    paidAmount: 0,
-    currency: 'USD',
-    walletId: 'wallet-3',
-    dueDate: '2026-12-05',
-    isClosed: false,
-    note: 'Uy jihozlari uchun olingan',
-  },
-];
+// Standart boshlang'ich qarzlar (Yangi boshlash uchun bo'sh)
+const INITIAL_DEBTS: Debt[] = [];
+
+// Eski namunaviy (demo) keshni bir marta tozalab yangidan boshlash migratsiyasi
+const FRESH_START_VERSION = '2.0';
+const ensureFreshStartSchema = () => {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return;
+    if (localStorage.getItem('sf_app_version') !== FRESH_START_VERSION) {
+      localStorage.setItem('sf_wallets', JSON.stringify([]));
+      localStorage.setItem('sf_transactions', JSON.stringify([]));
+      localStorage.setItem('sf_budgets', JSON.stringify([]));
+      localStorage.setItem('sf_goals', JSON.stringify([]));
+      localStorage.setItem('sf_debts', JSON.stringify([]));
+      localStorage.setItem('sf_app_version', FRESH_START_VERSION);
+    }
+  } catch (e) {
+    console.error('Fresh start migratsiyasida xatolik:', e);
+  }
+};
+ensureFreshStartSchema();
 
 const FinanceContext = createContext<FinanceContextType | undefined>(undefined);
 
@@ -270,7 +102,7 @@ export const FinanceProvider: React.FC<{ children: ReactNode }> = ({ children })
       const saved = localStorage.getItem('sf_wallets');
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (Array.isArray(parsed)) return parsed;
       }
     } catch (e) {
       console.error('Wallets o\'qishda xatolik:', e);
@@ -284,7 +116,7 @@ export const FinanceProvider: React.FC<{ children: ReactNode }> = ({ children })
       const saved = localStorage.getItem('sf_transactions');
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (Array.isArray(parsed)) return parsed;
       }
     } catch (e) {
       console.error('Transactions o\'qishda xatolik:', e);
@@ -1432,6 +1264,29 @@ export const FinanceProvider: React.FC<{ children: ReactNode }> = ({ children })
     showToast("26 ta realistik demo operatsiya va ma'lumotlar yuklandi! 🎉");
   };
 
+  // Barcha ma'lumotlarni tozalab, ilovani noldan yangi boshlash
+  const resetAllData = () => {
+    setWallets([]);
+    setTransactions([]);
+    setBudgets([]);
+    setGoals([]);
+    setDebts([]);
+    setCategories(INITIAL_CATEGORIES);
+    try {
+      localStorage.setItem('sf_wallets', JSON.stringify([]));
+      localStorage.setItem('sf_transactions', JSON.stringify([]));
+      localStorage.setItem('sf_budgets', JSON.stringify([]));
+      localStorage.setItem('sf_goals', JSON.stringify([]));
+      localStorage.setItem('sf_debts', JSON.stringify([]));
+      localStorage.setItem('sf_categories', JSON.stringify(INITIAL_CATEGORIES));
+      localStorage.setItem('sf_app_version', FRESH_START_VERSION);
+    } catch (e) {
+      console.error('Tozalashda xatolik:', e);
+    }
+    setActiveTab('dashboard');
+    showToast("Barcha ma'lumotlar tozalandi! Ilova noldan yangi boshlandi ✨");
+  };
+
   // Telegram Bot orqali kiritilgan operatsiyalarni Web-ilovaga sinxronlash
   const syncTelegramBotTransactions = async (): Promise<{ success: boolean; count: number; message: string }> => {
     try {
@@ -1557,6 +1412,7 @@ export const FinanceProvider: React.FC<{ children: ReactNode }> = ({ children })
         setGoals,
         setDebts,
         loadDemoData,
+        resetAllData,
         syncTelegramBotTransactions,
         toastMessage,
         showToast,

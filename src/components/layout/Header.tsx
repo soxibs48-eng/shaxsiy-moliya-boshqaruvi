@@ -7,6 +7,8 @@ import {
   Plus,
   Wallet as WalletIcon,
   Send,
+  RotateCcw,
+  AlertTriangle,
 } from 'lucide-react';
 import { useFinance } from '../../context/FinanceContext';
 import { Currency, NavigationTab } from '../../types/finance';
@@ -53,10 +55,12 @@ export const Header: React.FC = () => {
     theme,
     toggleTheme,
     openTxModal,
+    resetAllData,
   } = useFinance();
 
   const [isRatesModalOpen, setIsRatesModalOpen] = useState(false);
   const [isTelegramModalOpen, setIsTelegramModalOpen] = useState(false);
+  const [isResetModalOpen, setIsResetModalOpen] = useState(false);
 
   const currencies: Currency[] = ['UZS', 'USD', 'EUR'];
   const totalBalance = getTotalBalance();
@@ -182,6 +186,16 @@ export const Header: React.FC = () => {
             )}
           </button>
 
+          {/* 5.1 Barchasini tozalash (Yangi boshlash) tugmasi */}
+          <button
+            onClick={() => setIsResetModalOpen(true)}
+            className="p-2 sm:p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 hover:text-rose-500 dark:hover:text-rose-400 border border-slate-200/80 dark:border-slate-700/60 transition-colors shadow-sm"
+            title="Ilovani tozalab yangidan boshlash (Noldan boshlash)"
+            aria-label="Ilovani yangidan boshlash"
+          >
+            <RotateCcw className="w-4 h-4" />
+          </button>
+
           {/* 6. "+ Yangi operatsiya" yashil tugmasi (Haqiqiy TransactionModal ochadi) */}
           <button
             onClick={() => openTxModal('expense')}
@@ -206,6 +220,43 @@ export const Header: React.FC = () => {
         isOpen={isTelegramModalOpen}
         onClose={() => setIsTelegramModalOpen(false)}
       />
+
+      {/* Yangidan boshlash (Reset) tasdiqlash modali */}
+      {isResetModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fadeIn">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 max-w-sm w-full border border-slate-200 dark:border-slate-800 shadow-2xl text-center">
+            <div className="w-12 h-12 rounded-2xl bg-rose-500/10 text-rose-600 dark:text-rose-400 mx-auto flex items-center justify-center mb-3">
+              <AlertTriangle className="w-6 h-6" />
+            </div>
+            <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-1.5">
+              Yangidan boshlash
+            </h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mb-5 leading-relaxed">
+              Barcha hamyonlar, operatsiyalar, byudjetlar, maqsadlar va qarzlar o'chirilib, balans <strong>0</strong> ga tushiriladi. Davom etasizmi?
+            </p>
+            <div className="flex gap-2.5">
+              <button
+                type="button"
+                onClick={() => setIsResetModalOpen(false)}
+                className="flex-1 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold"
+              >
+                Bekor qilish
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  resetAllData();
+                  setIsResetModalOpen(false);
+                }}
+                className="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold shadow-md shadow-rose-600/30 flex items-center justify-center gap-1.5"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Tozalash</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 };
